@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Zeta | URL Intelligence Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Project Zeta home">
+        <span class="brand-mark">Z</span>
+        <span>
+          <span class="brand-kicker">OSINT URL Simulator</span>
+          <strong>Project Zeta</strong>
+        </span>
+      </a>
+
+      <div class="system-state" aria-label="System status">
+        <span class="pulse-dot"></span>
+        Static Cyber Lab
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="scanner-panel" aria-labelledby="scanner-title">
+        <div class="panel-heading">
+          <p class="eyebrow">Target Intake</p>
+          <h1 id="scanner-title">URL Intelligence Console</h1>
+          <p class="panel-copy">Run a browser-only simulated security analysis for any public URL.</p>
+        </div>
+
+        <form class="target-form" id="targetForm">
+          <label class="sr-only" for="targetUrl">Website URL</label>
+          <input id="targetUrl" name="targetUrl" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" required>
+          <button id="analyzeBtn" type="submit">
+            <span class="btn-glyph" aria-hidden="true">&gt;</span>
+            Analyze
+          </button>
+        </form>
+
+        <p class="notice" id="noticeText">Educational simulation only. No network requests are sent and this does not prove a real site is safe.</p>
+
+        <div class="scan-strip" aria-live="polite">
+          <div>
+            <span class="scan-label">Scan State</span>
+            <strong id="scanState">Idle</strong>
+          </div>
+          <div>
+            <span class="scan-label">Elapsed</span>
+            <strong id="elapsedTime">00.0s</strong>
+          </div>
+          <div>
+            <span class="scan-label">Modules</span>
+            <strong id="moduleCount">0 / 12</strong>
+          </div>
+        </div>
+
+        <div class="progress-shell" aria-label="Scan progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <section class="terminal-card" aria-labelledby="terminal-title">
+          <div class="terminal-top">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <h2 id="terminal-title">zeta://local-scan</h2>
+          </div>
+          <pre id="terminalLog" class="terminal-log">Awaiting target...</pre>
+        </section>
+      </section>
+
+      <aside class="visual-panel" aria-label="Threat intelligence visualizer">
+        <canvas id="threatCanvas"></canvas>
+        <div class="visual-readout">
+          <div>
+            <span>Signal</span>
+            <strong id="signalValue">0.00</strong>
+          </div>
+          <div>
+            <span>Noise</span>
+            <strong id="noiseValue">0.00</strong>
+          </div>
+          <div>
+            <span>Risk</span>
+            <strong id="riskValue">--</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="report-panel is-hidden" id="reportPanel" aria-labelledby="report-title">
+        <div class="report-heading">
+          <div>
+            <p class="eyebrow">Simulated Report</p>
+            <h2 id="report-title">Security Health Summary</h2>
+            <p id="reportTarget" class="report-target">No target analyzed yet.</p>
+          </div>
+          <div class="verdict-badge" id="verdictBadge">PENDING</div>
+        </div>
+
+        <div class="verdict-grid">
+          <article class="score-card">
+            <div class="score-ring" id="scoreRing">
+              <span id="scoreValue">--</span>
+            </div>
+            <div>
+              <h3 id="verdictTitle">Awaiting Analysis</h3>
+              <p id="verdictText">Submit a URL to generate a local simulated intelligence report.</p>
+            </div>
+          </article>
+
+          <article class="intel-card">
+            <span class="card-label">Analyst Note</span>
+            <p id="analystNote">The report will combine SSL, reputation, phishing, script, DNS, and malware-style heuristics into a visual risk profile.</p>
+          </article>
+        </div>
+
+        <div class="metric-grid" id="metricGrid"></div>
+
+        <div class="details-grid">
+          <article>
+            <h3>Observed Indicators</h3>
+            <ul id="indicatorList"></ul>
+          </article>
+          <article>
+            <h3>Recommended Next Steps</h3>
+            <ul id="recommendationList"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
